@@ -1,0 +1,729 @@
+---
+title: "Preference flows in the 2023 State Election"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+---
+
+```{r}
+#| label: setup
+
+# Libraries
+library(dplyr)
+library(ggplot2)
+library(ggsankey)
+library(gt)
+library(tibble)
+
+# Constants
+source(here::here("data/clean-data/constants.R"))
+
+```
+
+The table below presents the transfer votes in total and as a proportion of the total vote for the Greens and Labor candidates in Summerhill, Newtown, and Balmain. Most transfers come from the Liberal candidate excluded in the penultimate count. 
+
+```{r}
+#| label: tbl-prefs
+#| tbl-cap: "Preference flows for Greens and ALP candidates from the 2023 State Election"
+#| tbl-cap-location: bottom
+
+transfer_summary <- tribble(
+  ~District,    ~Candidate,             ~Final_votes, ~Total_transfers, ~Transfer_share, ~LIB_transfers, ~LIB_share,
+  "Summerhill", "Izabella Antoniou",          14536,             1940,           0.13,           1011,      0.07,
+  "Summerhill", "Jo Haylen",                   28598,             2676,           0.09,           2164,      0.08,
+  "Newtown",    "Jenny Leong",                 28015,             1247,           0.04,            924,      0.03,
+  "Newtown",    "David Hetherington",          17094,             1990,           0.12,           1776,      0.10,
+  "Balmain",    "Kobi Shetty",                 22118,             1828,           0.08,           1506,      0.07,
+  "Balmain",    "Philippa Scott",              20580,             2025,           0.10,           1668,      0.08
+)
+
+transfer_summary |>
+  gt(groupname_col = "District") |>
+  cols_label(
+    Candidate       = "Candidate",
+    Final_votes     = "Final vote count",
+    Total_transfers = "Total transfers",
+    Transfer_share  = "% of vote from transfers",
+    LIB_transfers   = "Transfers from LIB",
+    LIB_share       = "% of vote from LIB"
+  ) |>
+  fmt_number(
+    columns = c(Final_votes, Total_transfers, LIB_transfers),
+    decimals = 0,
+    use_seps = TRUE
+  ) |>
+  fmt_percent(
+    columns = c(Transfer_share, LIB_share),
+    decimals = 0
+  ) |>
+  cols_align(
+    align = "left",
+    columns = Candidate
+  ) |>
+  cols_align(
+    align = "right",
+    columns = c(Final_votes, Total_transfers, Transfer_share,
+                LIB_transfers, LIB_share)
+  ) |>
+  tab_header(
+    title = "Preference transfers by district"
+  ) |>
+  tab_options(
+    table.font.size = px(14),
+    heading.title.font.size = px(18),
+    heading.title.font.weight = "bold",
+    row_group.font.weight = "bold",
+    row_group.background.color = "#F1F5F4",
+    table.border.top.color = "#0F766E",
+    table.border.top.width = px(3)
+  )
+
+```
+
+
+***
+
+The charts below visulaise how the preferences flowed at each count for [Summerhill](#summerhill), [Newtown](#newtown), and [Balmain](#balmain).  
+
+
+## Summerhill
+
+```{r}
+#| label: fig-sh-flows
+#| fig-cap: "Preference flows in Summerhill. NSW State Election 2023. Source: NSWEC"
+
+# Vote totals at each count, transcribed from the supplied table.
+# Source: https://pastvtr.elections.nsw.gov.au/SG2301/LA/summer-hill/dop/dop
+vote_totals <- list(
+  `Count 1` = c(
+    `Jo Haylen` = 25922L,
+    `Michael Swan` = 1333L,
+    `Bowen Cheng` = 8340L,
+    `Sandra Haddad` = 1567L,
+    `Izabella Antoniou` = 12596L
+  ),
+  `Count 2` = c(
+    `Jo Haylen` = 26107L,
+    `Bowen Cheng` = 8639L,
+    `Sandra Haddad` = 1775L,
+    `Izabella Antoniou` = 12750L,
+    `Exhausted` = 487L
+  ),
+  `Count 3` = c(
+    `Jo Haylen` = 26434L,
+    `Bowen Cheng` = 8815L,
+    `Izabella Antoniou` = 13525L,
+    `Exhausted` = 984L
+  ),
+  `Count 4` = c(
+    `Jo Haylen` = 28598L,
+    `Izabella Antoniou` = 14536L,
+    `Exhausted` = 6624L
+  )
+)
+
+# Preference allocation counts. Each table includes continuing votes so that
+# every ballot has a node at each successive count. Exhausted ballots carry
+# forward as an Exhausted node.
+flows_1_to_2 <- tibble::tribble(
+  ~from,             ~to,                ~n,
+  "Jo Haylen",       "Jo Haylen",      25922L,
+  "Michael Swan",    "Jo Haylen",        185L,
+  "Bowen Cheng",     "Bowen Cheng",     8340L,
+  "Michael Swan",    "Bowen Cheng",      299L,
+  "Sandra Haddad",   "Sandra Haddad",   1567L,
+  "Michael Swan",    "Sandra Haddad",    208L,
+  "Izabella Antoniou","Izabella Antoniou",12596L,
+  "Michael Swan",    "Izabella Antoniou",154L,
+  "Michael Swan",    "Exhausted",        487L
+)
+
+flows_2_to_3 <- tibble::tribble(
+  ~from,             ~to,                ~n,
+  "Jo Haylen",       "Jo Haylen",      26107L,
+  "Bowen Cheng",     "Bowen Cheng",     8639L,
+  "Sandra Haddad",   "Jo Haylen",        327L,
+  "Sandra Haddad",   "Bowen Cheng",      176L,
+  "Izabella Antoniou","Izabella Antoniou",12750L,
+  "Sandra Haddad",   "Izabella Antoniou",775L,
+  "Sandra Haddad",   "Exhausted",        497L,
+  "Exhausted",       "Exhausted",        487L
+)
+
+flows_3_to_4 <- tibble::tribble(
+  ~from,             ~to,                ~n,
+  "Jo Haylen",       "Jo Haylen",      26434L,
+  "Bowen Cheng",     "Jo Haylen",       2164L,
+  "Izabella Antoniou","Izabella Antoniou",13525L,
+  "Bowen Cheng",     "Izabella Antoniou",1011L,
+  "Bowen Cheng",     "Exhausted",       5640L,
+  "Exhausted",       "Exhausted",        984L
+)
+
+# Expand the first count into one row per vote. The order is fixed so the
+# script is reproducible; individual vote identities are not meaningful here.
+ballots <- tibble::tibble(
+  id = seq_len(sum(vote_totals[["Count 1"]])),
+  Count1 = rep(names(vote_totals[["Count 1"]]),
+               times = unname(vote_totals[["Count 1"]]))
+)
+
+# Assign each source group's votes to the next-count destinations using the
+# supplied allocation totals. Stop if an allocation fails to reconcile.
+assign_next_count <- function(data, current, next_count, flows) {
+  result <- rep(NA_character_, nrow(data))
+  current_node <- data[[current]]
+  
+  for (source in unique(flows$from)) {
+    rows <- which(current_node == source)
+    source_flows <- flows |> filter(from == source)
+    
+    if (sum(source_flows$n) != length(rows)) {
+      stop(sprintf(
+        "%s has %s votes at %s but %s allocations to %s.",
+        source, length(rows), current, sum(source_flows$n), next_count
+      ))
+    }
+    
+    start <- 1L
+    for (i in seq_len(nrow(source_flows))) {
+      end <- start + source_flows$n[i] - 1L
+      if (source_flows$n[i] > 0L) {
+        result[rows[start:end]] <- source_flows$to[i]
+      }
+      start <- end + 1L
+    }
+  }
+  
+  if (anyNA(result)) stop(paste("Some votes were not assigned at", next_count))
+  data[[next_count]] <- result
+  data
+}
+
+ballots <- assign_next_count(ballots, "Count1", "Count2", flows_1_to_2)
+ballots <- assign_next_count(ballots, "Count2", "Count3", flows_2_to_3)
+ballots <- assign_next_count(ballots, "Count3", "Count4", flows_3_to_4)
+
+# Exhausted totals are included as stage nodes: 487 at Count 2, 984 at Count 3,
+# and 6,624 at Count 4. No votes are exhausted at Count 1.
+
+# Verify the generated path data reproduce all supplied count totals.
+for (i in seq_along(vote_totals)) {
+  observed <- table(ballots[[paste0("Count", i)]])
+  expected <- vote_totals[[i]]
+  if (!identical(as.integer(observed[names(expected)]), as.integer(expected))) {
+    stop(paste("Generated ballot totals do not match", names(vote_totals)[i]))
+  }
+}
+
+# Include count totals in labels (e.g. "Jo Haylen\n25,922"). This keeps the
+# node text informative while the path categories remain separate by count.
+node_labels <- lapply(seq_along(vote_totals), function(i) {
+  totals <- vote_totals[[i]]
+  stats::setNames(
+    paste0(names(totals), "\n", formatC(as.integer(totals), format = "d", big.mark = ",")),
+    names(totals)
+  )
+})
+names(node_labels) <- paste0("Count", seq_along(vote_totals))
+
+plot_data <- ballots |>
+  mutate(
+    Count1 = unname(node_labels$Count1[Count1]),
+    Count2 = unname(node_labels$Count2[Count2]),
+    Count3 = unname(node_labels$Count3[Count3]),
+    Count4 = unname(node_labels$Count4[Count4])
+  ) |>
+  select(Count1, Count2, Count3, Count4) |>
+  ggsankey::make_long(Count1, Count2, Count3, Count4)
+
+# Same candidate colours across counts. Exhausted votes are grey.
+node_names <- unique(c(plot_data$node, plot_data$next_node))
+node_names <- node_names[!is.na(node_names)]
+node_candidate <- sub("\\n.*$", "", node_names)
+base_colours <- c(
+  "Jo Haylen" = party_cols[["ALP"]],
+  "Michael Swan" = party_cols[["SAP"]],
+  "Bowen Cheng" = party_cols[["LIB"]],
+  "Sandra Haddad" = party_cols[["AJP"]],
+  "Izabella Antoniou" = party_cols[["GRN"]],
+  "Exhausted" = party_cols[["INF"]]
+)
+fill_values <- stats::setNames(unname(base_colours[node_candidate]), node_names)
+
+p <- ggplot(
+  plot_data,
+  aes(
+    x = x,
+    next_x = next_x,
+    node = node,
+    next_node = next_node,
+    fill = node,
+    label = node
+  )
+) +
+  geom_sankey(
+    flow.alpha = 0.42,
+    node.color = "white",
+    show.legend = FALSE
+  ) +
+  geom_sankey_label(
+    size = 3,
+    color = "#252A32",
+    fill = "white",
+    alpha = 0.85,
+    show.legend = FALSE
+  ) +
+  scale_fill_manual(values = fill_values, na.value = "#9AA1AA") +
+  scale_x_discrete(labels = c(
+    Count1 = "Count 1", Count2 = "Count 2",
+    Count3 = "Count 3", Count4 = "Count 4"
+  ), expand = expansion(add = 0.15)) +
+  labs(
+    title = "Preference transfers by distribution",
+    x = NULL,
+    y = NULL,
+    caption = paste(
+      "Ribbon widths are proportional to vote counts.",
+      "Exhausted votes appear as nodes and carry forward. Totals reconcile across counts."
+    )
+  ) +
+  theme_sankey(base_size = 14) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    plot.caption = element_text(hjust = 0, color = "#626873"),
+    axis.text.y = element_blank(),
+    axis.ticks = element_blank()
+  )
+
+print(p)
+
+
+```
+
+* Izabella picked up 1,940 transfers in total, 13% of her total vote. 
+* More than half of these were from the Liberal candidate (1,011)
+* Jo Haylen picked up 2,676 transfers in total, 9% of her total vote. 
+* Most of these were from the Liberal candidate (2,164)
+
+
+## Newtown
+
+```{r}
+#| label: fig-nt-flows
+#| fig-cap: "Preference flows in Newtown. NSW State Election 2023. Source: NSWEC"
+
+# Candidate and exhausted totals at each distribution.
+# Source: https://pastvtr.elections.nsw.gov.au/SG2301/LA/newtown/dop/dop
+vote_totals <- list(
+  `Count 1` = c(
+    `Jenny Leong` = 26758L,
+    `David Hetherington` = 15104L,
+    `Christopher Thomas` = 1275L,
+    `Fiona Douskou` = 6365L
+  ),
+  `Count 2` = c(
+    `Jenny Leong` = 27081L,
+    `David Hetherington` = 15318L,
+    `Fiona Douskou` = 6606L,
+    `Exhausted` = 497L
+  ),
+  `Count 3` = c(
+    `Jenny Leong` = 28015L,
+    `David Hetherington` = 17094L,
+    `Exhausted` = 4393L
+  )
+)
+
+# Each transition includes continuing votes plus the transfers from the
+# candidate excluded at that count, so every formal vote has a path.
+flows_1_to_2 <- tribble(
+  ~from,                 ~to,                   ~n,
+  "Jenny Leong",         "Jenny Leong",       26758L,
+  "Christopher Thomas",  "Jenny Leong",         323L,
+  "David Hetherington",  "David Hetherington",15104L,
+  "Christopher Thomas",  "David Hetherington",  214L,
+  "Fiona Douskou",       "Fiona Douskou",      6365L,
+  "Christopher Thomas",  "Fiona Douskou",       241L,
+  "Christopher Thomas",  "Exhausted",           497L
+)
+
+flows_2_to_3 <- tribble(
+  ~from,                 ~to,                   ~n,
+  "Jenny Leong",         "Jenny Leong",       27081L,
+  "Fiona Douskou",       "Jenny Leong",         934L,
+  "David Hetherington",  "David Hetherington",15318L,
+  "Fiona Douskou",       "David Hetherington",1776L,
+  "Fiona Douskou",       "Exhausted",          3896L,
+  "Exhausted",           "Exhausted",           497L
+)
+
+# Expand first-preference totals to one row per formal ballot.
+ballots <- tibble(
+  id = seq_len(sum(vote_totals[["Count 1"]])),
+  Count1 = rep(names(vote_totals[["Count 1"]]),
+               times = unname(vote_totals[["Count 1"]]))
+)
+
+# Assign each current node's ballots to the next-count nodes using the
+# published allocation counts. Stop if any source total fails to reconcile.
+assign_next_count <- function(data, current, next_count, flows) {
+  result <- rep(NA_character_, nrow(data))
+  current_node <- data[[current]]
+  
+  for (source in unique(flows$from)) {
+    rows <- which(current_node == source)
+    source_flows <- flows |> filter(from == source)
+    
+    if (sum(source_flows$n) != length(rows)) {
+      stop(sprintf(
+        "%s has %s votes at %s but %s allocations to %s.",
+        source, length(rows), current, sum(source_flows$n), next_count
+      ))
+    }
+    
+    start <- 1L
+    for (i in seq_len(nrow(source_flows))) {
+      end <- start + source_flows$n[i] - 1L
+      if (source_flows$n[i] > 0L) {
+        result[rows[start:end]] <- source_flows$to[i]
+      }
+      start <- end + 1L
+    }
+  }
+  
+  if (anyNA(result)) stop(paste("Some votes were not assigned at", next_count))
+  data[[next_count]] <- result
+  data
+}
+
+ballots <- assign_next_count(ballots, "Count1", "Count2", flows_1_to_2)
+ballots <- assign_next_count(ballots, "Count2", "Count3", flows_2_to_3)
+
+# Verify every candidate and exhausted total against the published table.
+for (i in seq_along(vote_totals)) {
+  observed <- table(ballots[[paste0("Count", i)]])
+  expected <- vote_totals[[i]]
+  if (!identical(as.integer(observed[names(expected)]), as.integer(expected))) {
+    stop(paste("Generated ballot totals do not match", names(vote_totals)[i]))
+  }
+}
+
+# Add the reported totals to node labels.
+node_labels <- lapply(seq_along(vote_totals), function(i) {
+  totals <- vote_totals[[i]]
+  stats::setNames(
+    paste0(names(totals), "\n", formatC(as.integer(totals), format = "d", big.mark = ",")),
+    names(totals)
+  )
+})
+names(node_labels) <- paste0("Count", seq_along(vote_totals))
+
+plot_data <- ballots |>
+  mutate(
+    Count1 = unname(node_labels$Count1[Count1]),
+    Count2 = unname(node_labels$Count2[Count2]),
+    Count3 = unname(node_labels$Count3[Count3])
+  ) |>
+  select(Count1, Count2, Count3) |>
+  ggsankey::make_long(Count1, Count2, Count3)
+
+# Consistent candidate colours across counts; exhausted votes are grey.
+node_names <- unique(c(plot_data$node, plot_data$next_node))
+node_names <- node_names[!is.na(node_names)]
+node_candidate <- sub("\\n.*$", "", node_names)
+base_colours <- c(
+  "Jenny Leong" = party_cols[["GRN"]],
+  "David Hetherington" = party_cols[["ALP"]],
+  "Christopher Thomas" = party_cols[["SAP"]],
+  "Fiona Douskou" = party_cols[["LIB"]],
+  "Exhausted" = party_cols[["INF"]]
+)
+fill_values <- stats::setNames(unname(base_colours[node_candidate]), node_names)
+
+p <- ggplot(
+  plot_data,
+  aes(
+    x = x,
+    next_x = next_x,
+    node = node,
+    next_node = next_node,
+    fill = node,
+    label = node
+  )
+) +
+  geom_sankey(
+    flow.alpha = 0.42,
+    node.color = "white",
+    show.legend = FALSE
+  ) +
+  geom_sankey_label(
+    size = 3,
+    color = "#252A32",
+    fill = "white",
+    alpha = 0.85,
+    show.legend = FALSE
+  ) +
+  scale_fill_manual(values = fill_values, na.value = "#9AA1AA") +
+  scale_x_discrete(labels = c(
+    Count1 = "Count 1", Count2 = "Count 2", Count3 = "Count 3"
+  ), expand = expansion(add = 0.15)) +
+  labs(
+    title = "Preference transfers by distribution",
+    x = NULL,
+    y = NULL,
+    caption = paste(
+      "Ribbon widths are proportional to formal vote counts.",
+      "Exhausted votes appear as nodes and carry forward."
+    )
+  ) +
+  theme_sankey(base_size = 14) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    plot.caption = element_text(hjust = 0, color = "#626873"),
+    axis.text.y = element_blank(),
+    axis.ticks = element_blank()
+  )
+
+print(p)
+```
+
+* Jenny picked up 1,247 transfers in total, 4% of her total vote. 
+* Most of these were from the Liberal candidate (924)
+* David Hetherington picked up 1,990 transfers in total, 12% of his total vote. 
+* Most of these were from the Liberal candidate (1,776)
+
+
+## Balmain
+
+```{r}
+#| label: fig-bm-flows
+#| fig-cap: "Preference flows in Balmain NSW State Election 2023. Source: NSWEC"
+
+# Candidate and exhausted totals at each distribution.
+# Source: https://pastvtr.elections.nsw.gov.au/SG2301/LA/balmain/dop/dop
+vote_totals <- list(
+  `Count 1` = c(
+    `Stephen Bisgrove` = 1189L,
+    `Philippa Scott` = 18555L,
+    `Kobi Shetty` = 20240L,
+    `Glen Stelzer` = 447L,
+    `Freya Leach` = 9566L
+  ),
+  `Count 2` = c(
+    `Stephen Bisgrove` = 1261L,
+    `Philippa Scott` = 18620L,
+    `Kobi Shetty` = 20335L,
+    `Freya Leach` = 9603L,
+    `Exhausted` = 178L
+  ),
+  `Count 3` = c(
+    `Philippa Scott` = 18912L,
+    `Kobi Shetty` = 20612L,
+    `Freya Leach` = 9751L,
+    `Exhausted` = 722L
+  ),
+  `Count 4` = c(
+    `Philippa Scott` = 20580L,
+    `Kobi Shetty` = 22118L,
+    `Exhausted` = 7299L
+  )
+)
+
+# Transition totals include continuing ballots and transfers from the
+# candidate excluded at each count. Exhausted votes carry forward.
+flows_1_to_2 <- tribble(
+  ~from,               ~to,                  ~n,
+  "Stephen Bisgrove",  "Stephen Bisgrove", 1189L,
+  "Glen Stelzer",      "Stephen Bisgrove",   72L,
+  "Philippa Scott",    "Philippa Scott",  18555L,
+  "Glen Stelzer",      "Philippa Scott",     65L,
+  "Kobi Shetty",       "Kobi Shetty",     20240L,
+  "Glen Stelzer",      "Kobi Shetty",        95L,
+  "Freya Leach",       "Freya Leach",      9566L,
+  "Glen Stelzer",      "Freya Leach",        37L,
+  "Glen Stelzer",      "Exhausted",         178L
+)
+
+flows_2_to_3 <- tribble(
+  ~from,               ~to,                  ~n,
+  "Philippa Scott",    "Philippa Scott",  18620L,
+  "Stephen Bisgrove",  "Philippa Scott",   292L,
+  "Kobi Shetty",       "Kobi Shetty",     20335L,
+  "Stephen Bisgrove",  "Kobi Shetty",      277L,
+  "Freya Leach",       "Freya Leach",      9603L,
+  "Stephen Bisgrove",  "Freya Leach",      148L,
+  "Stephen Bisgrove",  "Exhausted",        544L,
+  "Exhausted",         "Exhausted",        178L
+)
+
+flows_3_to_4 <- tribble(
+  ~from,               ~to,                  ~n,
+  "Philippa Scott",    "Philippa Scott",  18912L,
+  "Kobi Shetty",       "Kobi Shetty",     20612L,
+  "Freya Leach",       "Philippa Scott",   1668L,
+  "Freya Leach",       "Kobi Shetty",      1506L,
+  "Freya Leach",       "Exhausted",        6577L,
+  "Exhausted",         "Exhausted",         722L
+)
+
+# Expand first-preference totals to one row per formal ballot.
+ballots <- tibble(
+  id = seq_len(sum(vote_totals[["Count 1"]])),
+  Count1 = rep(names(vote_totals[["Count 1"]]),
+               times = unname(vote_totals[["Count 1"]]))
+)
+
+# Assign each current node's ballots to the next-count nodes using the
+# published allocation counts. Stop if any source total fails to reconcile.
+assign_next_count <- function(data, current, next_count, flows) {
+  result <- rep(NA_character_, nrow(data))
+  current_node <- data[[current]]
+  
+  for (source in unique(flows$from)) {
+    rows <- which(current_node == source)
+    source_flows <- flows |> filter(from == source)
+    
+    if (sum(source_flows$n) != length(rows)) {
+      stop(sprintf(
+        "%s has %s votes at %s but %s allocations to %s.",
+        source, length(rows), current, sum(source_flows$n), next_count
+      ))
+    }
+    
+    start <- 1L
+    for (i in seq_len(nrow(source_flows))) {
+      end <- start + source_flows$n[i] - 1L
+      if (source_flows$n[i] > 0L) {
+        result[rows[start:end]] <- source_flows$to[i]
+      }
+      start <- end + 1L
+    }
+  }
+  
+  if (anyNA(result)) stop(paste("Some votes were not assigned at", next_count))
+  data[[next_count]] <- result
+  data
+}
+
+ballots <- assign_next_count(ballots, "Count1", "Count2", flows_1_to_2)
+ballots <- assign_next_count(ballots, "Count2", "Count3", flows_2_to_3)
+ballots <- assign_next_count(ballots, "Count3", "Count4", flows_3_to_4)
+
+# Verify every candidate and exhausted total against the published table.
+for (i in seq_along(vote_totals)) {
+  observed <- table(ballots[[paste0("Count", i)]])
+  expected <- vote_totals[[i]]
+  if (!identical(as.integer(observed[names(expected)]), as.integer(expected))) {
+    stop(paste("Generated ballot totals do not match", names(vote_totals)[i]))
+  }
+}
+
+# Add the reported totals to node labels.
+node_labels <- lapply(seq_along(vote_totals), function(i) {
+  totals <- vote_totals[[i]]
+  stats::setNames(
+    paste0(names(totals), "\n", formatC(as.integer(totals), format = "d", big.mark = ",")),
+    names(totals)
+  )
+})
+names(node_labels) <- paste0("Count", seq_along(vote_totals))
+
+plot_data <- ballots |>
+  mutate(
+    Count1 = unname(node_labels$Count1[Count1]),
+    Count2 = unname(node_labels$Count2[Count2]),
+    Count3 = unname(node_labels$Count3[Count3]),
+    Count4 = unname(node_labels$Count4[Count4])
+  ) |>
+  select(Count1, Count2, Count3, Count4) |>
+  ggsankey::make_long(Count1, Count2, Count3, Count4)
+
+# Consistent party colours across counts; exhausted votes are grey.
+node_names <- unique(c(plot_data$node, plot_data$next_node))
+node_names <- node_names[!is.na(node_names)]
+node_candidate <- sub("\\n.*$", "", node_names)
+base_colours <- c(
+  "Philippa Scott" = party_cols[["ALP"]],   # ALP
+  "Kobi Shetty" = party_cols[["GRN"]],      # GRN
+  "Freya Leach" = party_cols[["LIB"]],      # LIB
+  "Stephen Bisgrove" = party_cols[["SAP"]], # SAP
+  "Glen Stelzer" = party_cols[["PEP"]],     # PEP
+  "Exhausted" = "#9AA1AA"
+)
+fill_values <- stats::setNames(unname(base_colours[node_candidate]), node_names)
+
+p <- ggplot(
+  plot_data,
+  aes(
+    x = x,
+    next_x = next_x,
+    node = node,
+    next_node = next_node,
+    fill = node,
+    label = node
+  )
+) +
+  geom_sankey(
+    flow.alpha = 0.42,
+    node.color = "white",
+    show.legend = FALSE
+  ) +
+  geom_sankey_label(
+    size = 3,
+    color = "#252A32",
+    fill = "white",
+    alpha = 0.85,
+    show.legend = FALSE
+  ) +
+  scale_fill_manual(values = fill_values, na.value = "#9AA1AA") +
+  scale_x_discrete(labels = c(
+    Count1 = "Count 1", Count2 = "Count 2",
+    Count3 = "Count 3", Count4 = "Count 4"
+  ), expand = expansion(add = 0.15)) +
+  labs(
+    title = "Preference transfers by distribution",
+    x = NULL,
+    y = NULL,
+    caption = paste(
+      "Ribbon widths are proportional to formal vote counts.",
+      "Exhausted votes appear as nodes and carry forward."
+    )
+  ) +
+  theme_sankey(base_size = 14) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    plot.caption = element_text(hjust = 0, color = "#626873"),
+    axis.text.y = element_blank(),
+    axis.ticks = element_blank()
+  )
+
+print(p)
+```
+
+* Kobi picked up 1,828 transfers in total, 8% of her total vote. 
+* Most of these were from the Liberal candidate (1,506)
+* Philippa Scott picked up 2,025 transfers in total, 10% of her total vote. 
+* Most of these were from the Liberal candidate (1,668)
+
+
+## Lessons
+
+::: callout-tip
+
+## Strategy 
+
+In a tight race---like in Balmain in 2023---preferences might make the difference.
+
+Liberal votes are mostly redistributed in favour of the Labout candidate (Haylen 68%, Hetherington 66%, Scott 53%)
+
+**Can we make a concerted appeal to Liberal voters to place Izo 2nd or 3rd?**
+
+:::
+

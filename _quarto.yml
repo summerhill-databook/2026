@@ -28,10 +28,12 @@ website:
     - text: "Demographics"
       href: demographics.qmd
       icon: people-fill
+    - text: "Preference flows"
+      href: preferences2023.qmd
+      icon: shuffle
     - text: "Data sources"
       href: datasources.qmd
       icon: file-earmark-spreadsheet-fill
-
 format:
   html:
     theme: cosmo

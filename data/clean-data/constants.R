@@ -3,10 +3,11 @@
 
 party_cols <- c(
   ALP = "#E13940", # Australian Labor Party (red)
-  SUS = "#1F4E79", # Sustainable Australia (navy blue)
+  SAP = "#1F4E79", # Sustainable Australia (navy blue)
   LIB = "#0057B8", # Liberal Party (blue)
   AJP = "#7B1FA2", # Animal Justice Party (purple)
   GRN = "#39B54A", # Greens (green)
+  PEP = "#008080", # Public Education Party (teal [not them teals])
   INF = "#606060" # Informal (grey)
 )
 
@@ -83,7 +84,7 @@ stations <- tribble(
   "Sydenham",        -33.91460,  151.16690
 )
 
-train_icon <- makeIcon(
+train_icon <- leaflet::makeIcon(
   iconUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/TfNSW_T.svg/1280px-TfNSW_T.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240822100502",
   iconWidth = 10,
   iconHeight = 10
