@@ -1,0 +1,170 @@
+---
+title: "Polling place results in the 2023 State Election"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+---
+
+```{r}
+#| label: setup
+
+# Libraries
+library(dplyr)
+library(ggplot2)
+library(gt)
+library(ggpubr)
+library(sf)
+library(leaflet)
+
+# Constants
+source(here::here("data/clean-data/constants.R"))
+
+# Data
+df <- readxl::read_xlsx(path = here::here('data/raw-data/tallyroom/NSW-2023-LA-Primary-PollingPlace.xlsx')) |>  filter(district_name == "Summer Hill")
+
+pp <- read.csv(here::here('data/raw-data/tallyroom/polling_places.csv')) # Polling places}
+
+load(here::here("data/clean-data/maps/sed_2022_geometries.Rda")) # SED Summer Hill boundary
+load(here::here("data/clean-data/maps/sa2_maps_sh_geometries.Rda")) # SA2 Summer Hill boundaries
+
+```
+
+
+There were 26 polling places in the Summer Hill district for the 2023 state election. These are presented as blue dots in the map below (tap or hover to see the polling place name). 
+
+```{r}
+#| label: fig-sh-sa2
+#| fig-cap: "The Summer Hill District had 26 polling places in 2023"
+
+leaflet() |>
+  addProviderTiles(providers$Stadia.AlidadeSmooth) |> 
+  addPolygons(
+    data = sa2_maps_sh,
+    color = "#6F83A9",
+    weight = 2,
+    popup = ~sa2_name_2021)  |>
+  addPolylines(data = sed_2022, color = "black", weight = 5) |> 
+  addCircleMarkers(data = pp, lng = ~longitude, lat = ~latitude, label = ~pp_name, radius = 3) |> 
+  addMarkers(data = stations, lng = ~lon, lat = ~lat, label = ~station, icon = train_icon) 
+  
+```
+
+
+The table belwo presents the total number of votes, the proportion of total votes cast, and the counts and percentages within polling places for the Greens and Labor candidates. 
+
+The largest polling places by votes cast were Ashfield EVC (n=8,197) and Summer Hill EM Office (n=6,124), and together these two polling places accounted for 28% of the votes cast. 
+
+This table also includes Postal and Absent votes, which together account for 16% of the votes cast.
+
+In absolute terms, the gaps between Izo and Jo are largest in the largest polling places:
+
+* Ashfield EVC (Izo: 1,640; Jo: 4,239, difference = 2,599 votes)
+* Summer Hill EM Office (Izo: 1,349; Jo: 3,412, difference = 2,063 votes)
+* Ashbury Public (Izo: 303; Jo: 817, difference = 514 votes)
+
+We can explore the full results in more detail in the chart below. On average across polling places Jo got 50% (range 39%-58%) of the vote and Izo got 26% (range 14%-43%) of the vote. 
+
+
+```{r}
+#| label: tbl-polling-count
+#| tbl-cap: "Voting patterns by polling place, Summer Hil State Election 2023"
+#| tbl-cap-location: bottom
+
+df |> group_by(pp_name) |> 
+  summarise(
+    count = sum(votes),
+    izo = sum(votes[first_name == "Izabella"]),
+    jo = sum(votes[first_name == "Jo"])) |> 
+  ungroup() |> 
+  mutate(
+    pct = 100 * count / sum(count),
+    izo_pct = 100 * izo / count,
+    jo_pct = 100 * jo / count,
+    diff = jo - izo,
+    diff_pct = jo_pct - izo_pct) |> 
+  arrange(-diff) |> 
+  relocate(pp_name, count, pct, izo, izo_pct, jo, jo_pct, diff) |> 
+  gt() |> 
+  tab_spanner(label = "Total votes", columns = c(count, pct)) |> 
+  tab_spanner(label = "Izobella Antoniou", columns = c(izo, izo_pct)) |> 
+  tab_spanner(label = "Jo Haylen", columns = c(jo, jo_pct)) |> 
+  tab_spanner(label = "Difference", columns = c(diff, diff_pct)) |> 
+  cols_label(
+    pp_name = "Polling place",
+    count = "Count",
+    pct = "% of Tot",
+    izo = "Count",
+    izo_pct = "% of PP",
+    jo = "Count",
+    jo_pct = "% of PP",
+    diff = "Difference",
+    diff_pct = "%") |> 
+  fmt_number(columns = c(pct, izo_pct, jo_pct, diff_pct), decimals = 1) |> 
+  fmt_integer(columns = c(count, izo, jo, diff)) |> 
+  cols_align(align = "right", columns = where(is.numeric)) |> 
+  cols_width(pp_name ~ pct(30), everything() ~ pct(70/8)) |> 
+  opt_row_striping() |>
+  opt_interactive(use_pagination = FALSE)
+
+```
+
+
+
+```{r}
+#| label: fig-polling-places-sh
+#| fig-cap: "Vote counts and percentages by polling place"
+#| out-width: "100%"
+#| fig-asp: 1.2
+
+p1 <- df |>
+  summarise(count = sum(votes), .by = pp_name) |> 
+  left_join(df, by = "pp_name") |> 
+  mutate(
+    label = ifelse(votes > 700, format(votes, big.mark = ","), "")
+  ) |> 
+ggplot(aes(x = votes, y = reorder(pp_name, count), group = party_code, fill = party_code)) +
+  geom_col() + 
+  geom_text(aes(x = votes + 120, label = label, color = party_code), 
+            position = position_stack(vjust = 1), size = 8/.pt) +
+  scale_fill_manual(NULL, values = party_cols) +
+  scale_color_manual(NULL, values = colorspace::lighten(party_cols, 0.7), guide = 'none') +
+  scale_y_discrete(NULL, position = 'right') +
+  scale_x_reverse(NULL, limits = c(8200, 0), labels = scales::comma) +
+  labs(title = "Total count") +
+  theme(legend.position = 'none',
+        axis.ticks = element_blank(),
+        axis.text.y.right = element_text(hjust = 0.5))
+
+  
+
+p2 <- df |>
+  summarise(count = sum(votes), .by = pp_name) |> 
+  left_join(df, by = "pp_name") |> 
+  mutate(
+    pct = votes / count,
+    label = ifelse(pct > 0.2, paste0(round(100 * pct, digits = 0), "%"), "")
+    ) |>
+    ggplot(aes(x = pct, y = reorder(pp_name, count), group = party_code, fill = party_code)) +
+      geom_col() +
+      geom_text(aes(x = pct + 0.05, label = label, color = party_code), 
+                position = position_stack(vjust = 0), size = 8/.pt) +
+      scale_fill_manual(NULL, values = party_cols) +
+      scale_color_manual(NULL, values = colorspace::lighten(party_cols, 0.7), guide = 'none') +
+      scale_y_discrete(NULL, position = 'right') +
+      scale_x_continuous(NULL, limits = c(0, 1), labels = scales::percent) +
+      labs(title = "Percentage") +
+      theme(
+        legend.position = 'none',
+        axis.text.y = element_blank(),
+        axis.ticks = element_blank())
+
+ggarrange(p1, p2, 
+          legend = 'bottom', 
+          common.legend = TRUE,
+          widths = c(3, 2))
+
+
+```

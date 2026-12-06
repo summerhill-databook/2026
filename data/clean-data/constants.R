@@ -89,3 +89,11 @@ train_icon <- leaflet::makeIcon(
   iconWidth = 10,
   iconHeight = 10
 )
+
+
+pp_icon <- leaflet::makeIcon(
+  iconUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/TfNSW_T.svg/1280px-TfNSW_T.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240822100502",
+  iconWidth = 10,
+  iconHeight = 10
+)
+

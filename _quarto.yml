@@ -28,7 +28,10 @@ website:
     - text: "Demographics"
       href: demographics.qmd
       icon: people-fill
-    - text: "Preference flows"
+    - text: "2023 results by polling place"
+      href: booths2023.qmd
+      icon: box2-fill
+    - text: "2023 preference flows"
       href: preferences2023.qmd
       icon: shuffle
     - text: "Data sources"

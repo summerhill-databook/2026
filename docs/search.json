@@ -20,6 +20,56 @@
     ]
   },
   {
+    "objectID": "preferences2023.html",
+    "href": "preferences2023.html",
+    "title": "Preference flows in the 2023 State Election",
+    "section": "",
+    "text": "The table below presents the transfer votes in total and as a proportion of the total vote for the Greens and Labor candidates in Summerhill, Newtown, and Balmain. Most transfers come from the Liberal candidate excluded in the penultimate count.\nPreference transfers by district\n\n\nCandidate\nFinal vote count\nTotal transfers\n% of vote from transfers\nTransfers from LIB\n% of vote from LIB\n\n\n\n\nSummerhill\n\n\nIzabella Antoniou\n14,536\n1,940\n13%\n1,011\n7%\n\n\nJo Haylen\n28,598\n2,676\n9%\n2,164\n8%\n\n\nNewtown\n\n\nJenny Leong\n28,015\n1,247\n4%\n924\n3%\n\n\nDavid Hetherington\n17,094\n1,990\n12%\n1,776\n10%\n\n\nBalmain\n\n\nKobi Shetty\n22,118\n1,828\n8%\n1,506\n7%\n\n\nPhilippa Scott\n20,580\n2,025\n10%\n1,668\n8%\n\n\n\n\n\n\n\n\nTable 1: Preference flows for Greens and ALP candidates from the 2023 State Election\nThe charts below visulaise how the preferences flowed at each count for Summerhill, Newtown, and Balmain.",
+    "crumbs": [
+      "2023 preference flows"
+    ]
+  },
+  {
+    "objectID": "preferences2023.html#summerhill",
+    "href": "preferences2023.html#summerhill",
+    "title": "Preference flows in the 2023 State Election",
+    "section": "Summerhill",
+    "text": "Summerhill\n\n\n\n\n\n\n\n\nFigure 1: Preference flows in Summerhill. NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nIzabella picked up 1,940 transfers in total, 13% of her total vote.\nMore than half of these were from the Liberal candidate (1,011)\nJo Haylen picked up 2,676 transfers in total, 9% of her total vote.\nMost of these were from the Liberal candidate (2,164)",
+    "crumbs": [
+      "2023 preference flows"
+    ]
+  },
+  {
+    "objectID": "preferences2023.html#newtown",
+    "href": "preferences2023.html#newtown",
+    "title": "Preference flows in the 2023 State Election",
+    "section": "Newtown",
+    "text": "Newtown\n\n\n\n\n\n\n\n\nFigure 2: Preference flows in Newtown. NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nJenny picked up 1,247 transfers in total, 4% of her total vote.\nMost of these were from the Liberal candidate (924)\nDavid Hetherington picked up 1,990 transfers in total, 12% of his total vote.\nMost of these were from the Liberal candidate (1,776)",
+    "crumbs": [
+      "2023 preference flows"
+    ]
+  },
+  {
+    "objectID": "preferences2023.html#balmain",
+    "href": "preferences2023.html#balmain",
+    "title": "Preference flows in the 2023 State Election",
+    "section": "Balmain",
+    "text": "Balmain\n\n\n\n\n\n\n\n\nFigure 3: Preference flows in Balmain NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nKobi picked up 1,828 transfers in total, 8% of her total vote.\nMost of these were from the Liberal candidate (1,506)\nPhilippa Scott picked up 2,025 transfers in total, 10% of her total vote.\nMost of these were from the Liberal candidate (1,668)",
+    "crumbs": [
+      "2023 preference flows"
+    ]
+  },
+  {
+    "objectID": "preferences2023.html#lessons",
+    "href": "preferences2023.html#lessons",
+    "title": "Preference flows in the 2023 State Election",
+    "section": "Lessons",
+    "text": "Lessons\n\n\n\n\n\n\nTipStrategy\n\n\n\nIn a tight race—like in Balmain in 2023—preferences might make the difference.\nLiberal votes are mostly redistributed in favour of the Labor candidate (Haylen 68%, Hetherington 66%, Scott 53%)\nCan we make a concerted appeal to Liberal voters to place Izo 2nd or 3rd?",
+    "crumbs": [
+      "2023 preference flows"
+    ]
+  },
+  {
     "objectID": "datasources.html",
     "href": "datasources.html",
     "title": "Data Sources",
@@ -110,60 +160,20 @@
     ]
   },
   {
+    "objectID": "booths2023.html",
+    "href": "booths2023.html",
+    "title": "Polling place results in the 2023 State Election",
+    "section": "",
+    "text": "There were 26 polling places in the Summer Hill district for the 2023 state election. These are presented as blue dots in the map below (tap or hover to see the polling place name).\n\n\n\n\n\n\n\n\nFigure 1: The Summer Hill District had 26 polling places in 2023\n\n\n\n\nThe table belwo presents the total number of votes, the proportion of total votes cast, and the counts and percentages within polling places for the Greens and Labor candidates.\nThe largest polling places by votes cast were Ashfield EVC (n=8,197) and Summer Hill EM Office (n=6,124), and together these two polling places accounted for 28% of the votes cast.\nThis table also includes Postal and Absent votes, which together account for 16% of the votes cast.\nIn absolute terms, the gaps between Izo and Jo are largest in the largest polling places:\n\nAshfield EVC (Izo: 1,640; Jo: 4,239, difference = 2,599 votes)\nSummer Hill EM Office (Izo: 1,349; Jo: 3,412, difference = 2,063 votes)\nAshbury Public (Izo: 303; Jo: 817, difference = 514 votes)\n\nWe can explore the full results in more detail in the chart below. On average across polling places Jo got 50% (range 39%-58%) of the vote and Izo got 26% (range 14%-43%) of the vote.\n\n\n\n\n\n\n\n\n\n\n\n\n\nTable 1: Voting patterns by polling place, Summer Hil State Election 2023\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Vote counts and percentages by polling place\n\n\n\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "2023 results by polling place"
+    ]
+  },
+  {
     "objectID": "analysis.html#state-election-results-by-polling-place",
     "href": "analysis.html#state-election-results-by-polling-place",
     "title": "Analysis",
     "section": "2023 State Election Results by Polling Place",
     "text": "2023 State Election Results by Polling Place"
-  },
-  {
-    "objectID": "preferences2023.html",
-    "href": "preferences2023.html",
-    "title": "Preference flows in the 2023 State Election",
-    "section": "",
-    "text": "The table below presents the transfer votes in total and as a proportion of the total vote for the Greens and Labor candidates in Summerhill, Newtown, and Balmain. Most transfers come from the Liberal candidate excluded in the penultimate count.\nPreference transfers by district\n\n\nCandidate\nFinal vote count\nTotal transfers\n% of vote from transfers\nTransfers from LIB\n% of vote from LIB\n\n\n\n\nSummerhill\n\n\nIzabella Antoniou\n14,536\n1,940\n13%\n1,011\n7%\n\n\nJo Haylen\n28,598\n2,676\n9%\n2,164\n8%\n\n\nNewtown\n\n\nJenny Leong\n28,015\n1,247\n4%\n924\n3%\n\n\nDavid Hetherington\n17,094\n1,990\n12%\n1,776\n10%\n\n\nBalmain\n\n\nKobi Shetty\n22,118\n1,828\n8%\n1,506\n7%\n\n\nPhilippa Scott\n20,580\n2,025\n10%\n1,668\n8%\n\n\n\n\n\n\n\n\nTable 1: Preference flows for Greens and ALP candidates from the 2023 State Election\nThe charts below visulaise how the preferences flowed at each count for Summerhill, Newtown, and Balmain.",
-    "crumbs": [
-      "Preference flows"
-    ]
-  },
-  {
-    "objectID": "preferences2023.html#newtown",
-    "href": "preferences2023.html#newtown",
-    "title": "Preference flows in the 2023 State Election",
-    "section": "Newtown",
-    "text": "Newtown\n\n\n\n\n\n\n\n\nFigure 2: Preference flows in Newtown. NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nJenny picked up 1,247 transfers in total, 4% of her total vote.\nMost of these were from the Liberal candidate (924)\nDavid Hetherington picked up 1,990 transfers in total, 12% of his total vote.\nMost of these were from the Liberal candidate (1,776)",
-    "crumbs": [
-      "Preference flows"
-    ]
-  },
-  {
-    "objectID": "preferences2023.html#summerhill",
-    "href": "preferences2023.html#summerhill",
-    "title": "Preference flows in the 2023 State Election",
-    "section": "Summerhill",
-    "text": "Summerhill\n\n\n\n\n\n\n\n\nFigure 1: Preference flows in Summerhill. NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nIzabella picked up 1,940 transfers in total, 13% of her total vote.\nMore than half of these were from the Liberal candidate (1,011)\nJo Haylen picked up 2,676 transfers in total, 9% of her total vote.\nMost of these were from the Liberal candidate (2,164)",
-    "crumbs": [
-      "Preference flows"
-    ]
-  },
-  {
-    "objectID": "preferences2023.html#balmain",
-    "href": "preferences2023.html#balmain",
-    "title": "Preference flows in the 2023 State Election",
-    "section": "Balmain",
-    "text": "Balmain\n\n\n\n\n\n\n\n\nFigure 3: Preference flows in Balmain NSW State Election 2023. Source: NSWEC\n\n\n\n\n\n\nKobi picked up 1,828 transfers in total, 8% of her total vote.\nMost of these were from the Liberal candidate (1,506)\nPhilippa Scott picked up 2,025 transfers in total, 10% of her total vote.\nMost of these were from the Liberal candidate (1,668)",
-    "crumbs": [
-      "Preference flows"
-    ]
-  },
-  {
-    "objectID": "preferences2023.html#lessons",
-    "href": "preferences2023.html#lessons",
-    "title": "Preference flows in the 2023 State Election",
-    "section": "Lessons",
-    "text": "Lessons\n\n\n\n\n\n\nTipStrategy\n\n\n\nIn a tight race—like in Balmain in 2023—preferences might make the difference.\nLiberal votes are mostly redistributed in favour of the Labor candidate (Haylen 68%, Hetherington 66%, Scott 53%)\nCan we make a concerted appeal to Liberal voters to place Izo 2nd or 3rd?",
-    "crumbs": [
-      "Preference flows"
-    ]
   }
 ]

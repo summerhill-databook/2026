@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Polling place results in the 2023 State Election – Summer Hill Data Book</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./preferences2023.html" rel="next">
+<link href="./demographics.html" rel="prev">
+<link href="./images/favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0dbbca01a3eb91c5544239273a0f147d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="site_libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="site_libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="site_libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="site_libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="site_libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="site_libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="site_libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<script src="site_libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="site_libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="site_libs/react-18.2.0/react.min.js"></script>
+<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Polling place results in the 2023 State Election – Summer Hill Data Book">
+<meta property="og:description" content="Opensource data and analysis for Summer Hill">
+<meta property="og:image" content="https://summerhill-databook.github.io/2026/booths2023_files/figure-html/fig-polling-places-sh-1.png">
+<meta property="og:site_name" content="Summer Hill Data Book">
+<meta property="og:image:height" content="1612">
+<meta property="og:image:width" content="1344">
+<meta name="twitter:title" content="Polling place results in the 2023 State Election – Summer Hill Data Book">
+<meta name="twitter:description" content="Opensource data and analysis for Summer Hill">
+<meta name="twitter:image" content="https://summerhill-databook.github.io/2026/booths2023_files/figure-html/fig-polling-places-sh-1.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./booths2023.html">2023 results by polling place</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Summer Hill Data Book</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><i class="bi bi-house" role="img">
+</i> 
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./geography.html" class="sidebar-item-text sidebar-link"><i class="bi bi-geo-fill" role="img">
+</i> 
+ <span class="menu-text">Geography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./demographics.html" class="sidebar-item-text sidebar-link"><i class="bi bi-people-fill" role="img">
+</i> 
+ <span class="menu-text">Demographics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./booths2023.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-box2-fill" role="img">
+</i> 
+ <span class="menu-text">2023 results by polling place</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preferences2023.html" class="sidebar-item-text sidebar-link"><i class="bi bi-shuffle" role="img">
+</i> 
+ <span class="menu-text">2023 preference flows</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasources.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-spreadsheet-fill" role="img">
+</i> 
+ <span class="menu-text">Data sources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Polling place results in the 2023 State Election</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>There were 26 polling places in the Summer Hill district for the 2023 state election. These are presented as blue dots in the map below (tap or hover to see the polling place name).</p>
+<div class="cell">
+<div id="fig-sh-sa2" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sh-sa2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-4d9ef5ce783db890ccf2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-4d9ef5ce783db890ccf2">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Stadia.AlidadeSmooth",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolygons","args":[[[[{"lng":[151.1490512,151.1561372,151.1576453,151.1583117,151.1609497,151.1695606,151.1714837,151.1733363,151.1752371,151.1674121,151.1643453,151.1610153,151.1525027,151.1458322,151.1488462,151.1490512],"lat":[-33.90102379999999,-33.9011576,-33.8998314,-33.89798129999999,-33.8986124,-33.90195450000002,-33.90239589999999,-33.9050173,-33.90887710000001,-33.9139551,-33.9152881,-33.9127277,-33.9086985,-33.9066303,-33.9036853,-33.90102379999999]}]],[[{"lng":[151.1458322,151.1525027,151.1610153,151.1643453,151.164675,151.1585194,151.1573152,151.1560275,151.1552812,151.1549812,151.1552463,151.1530622,151.1506703,151.1480415,151.1447833,151.1410533,151.1371246,151.1369265,151.1388855,151.1399634,151.1366203,151.1413355,151.1452923,151.1432255,151.1458322],"lat":[-33.9066303,-33.9086985,-33.9127277,-33.9152881,-33.9157498,-33.9198896,-33.92141589999999,-33.9255464,-33.9264725,-33.9261806,-33.92409499999999,-33.92285159999999,-33.9230996,-33.921265,-33.92240569999999,-33.92277729999999,-33.92126629999999,-33.9196317,-33.91845469999999,-33.9162627,-33.9140936,-33.9110985,-33.9111145,-33.9089798,-33.9066303]}]],[[{"lng":[151.1166303,151.1251191,151.1248834,151.1222346,151.1259555,151.1285894,151.1332074,151.1344053,151.135013,151.1326016,151.1301215,151.1273783,151.1229744,151.1209029,151.1186287,151.1150477,151.1153119,151.1149755,151.1124016,151.1099975,151.11144,151.1119354,151.1147388,151.1150129,151.1166303],"lat":[-33.89571609999999,-33.89566990000001,-33.89969589999999,-33.90633,-33.9075479,-33.9047059,-33.90512180000002,-33.90573680000001,-33.91315459999999,-33.91543730000001,-33.9162823,-33.9149463,-33.9141543,-33.91465569999998,-33.91441799999999,-33.91111109999999,-33.9099961,-33.90847490000001,-33.9070823,-33.90320129999999,-33.90309129999999,-33.8989493,-33.89918400000001,-33.8960648,-33.89571609999999]}]],[[{"lng":[151.0915137,151.0938327,151.0955085,151.0980394,151.1036796,151.1056122,151.1073275,151.1126335,151.1162465,151.1174255,151.1166303,151.1150129,151.1147388,151.1119354,151.11144,151.1099975,151.1077245,151.1045125,151.1019245,151.0996469,151.0967369,151.0942933,151.0926201,151.0894326,151.0889788,151.0895171,151.0915137],"lat":[-33.8876417,-33.8856614,-33.88598220000001,-33.8870671,-33.88826039999999,-33.88712959999999,-33.8866433,-33.88663509999999,-33.8883706,-33.8885836,-33.89571609999999,-33.8960648,-33.89918400000001,-33.8989493,-33.90309129999999,-33.90320129999999,-33.90196629999999,-33.9018991,-33.90313729999999,-33.90275159999999,-33.9036063,-33.9022152,-33.9020555,-33.9006954,-33.89982010000001,-33.8985472,-33.8876417]}]],[[{"lng":[151.1449534,151.1490752,151.1490004,151.1510941,151.1492724,151.1490512,151.1488462,151.1458322,151.1432255,151.1452923,151.1413355,151.1366203,151.135013,151.1344053,151.1332074,151.1285894,151.1320153,151.1337603,151.1387481,151.1425099,151.143199,151.1443089,151.1449534],"lat":[-33.88971710000001,-33.88985229999999,-33.89092859999999,-33.8943453,-33.8952593,-33.90102379999999,-33.9036853,-33.9066303,-33.9089798,-33.9111145,-33.9110985,-33.9140936,-33.91315459999999,-33.90573680000001,-33.90512180000002,-33.9047059,-33.90089479999999,-33.8989778,-33.8955348,-33.89527640000001,-33.89312570000001,-33.89247469999999,-33.88971710000001]}]],[[{"lng":[151.1276951,151.1331488,151.1369827,151.1383427,151.1420775,151.1450576,151.1484225,151.1505255,151.1501614,151.1448947,151.1445599,151.1449534,151.1443089,151.143199,151.1425099,151.1387481,151.1337603,151.1320153,151.1324039,151.1323594,151.1389055,151.1350054,151.1330666,151.1295292,151.1276951],"lat":[-33.8742305,-33.87294679999999,-33.87312979999999,-33.87202979999999,-33.8704078,-33.86964429999999,-33.87032529999999,-33.8720896,-33.87280629999999,-33.88215269999999,-33.8871907,-33.88971710000001,-33.89247469999999,-33.89312570000001,-33.89527640000001,-33.8955348,-33.8989778,-33.90089479999999,-33.89582730000001,-33.8893283,-33.88600820000001,-33.8843454,-33.8819744,-33.87651230000001,-33.8742305]}]],[[{"lng":[151.1275324,151.1276951,151.1295292,151.1330666,151.1350054,151.1389055,151.1323594,151.1243072,151.1183966,151.1228024,151.1262962,151.1275324],"lat":[-33.87421449999999,-33.8742305,-33.87651230000001,-33.8819744,-33.8843454,-33.88600820000001,-33.8893283,-33.8870615,-33.88479049999999,-33.8776953,-33.874657,-33.87421449999999]}]],[[{"lng":[151.1162465,151.1183966,151.1243072,151.1323594,151.1324039,151.1320153,151.1285894,151.1259555,151.1222346,151.1248834,151.1251191,151.1166303,151.1174255,151.1162465],"lat":[-33.8883706,-33.88479049999999,-33.8870615,-33.8893283,-33.89582730000001,-33.90089479999999,-33.9047059,-33.9075479,-33.90633,-33.89969589999999,-33.89566990000001,-33.89571609999999,-33.8885836,-33.8883706]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#6F83A9","weight":2,"opacity":0.5,"fill":true,"fillColor":"#6F83A9","fillOpacity":0.2,"smoothFactor":1,"noClip":false},["Marrickville - North","Marrickville - South","Canterbury (North) - Ashbury","Croydon Park - Enfield","Dulwich Hill - Lewisham","Haberfield - Summer Hill","Ashfield - North","Ashfield - South"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[151.1275324,151.1309319,151.1369828,151.1383427,151.1420775,151.1450576,151.1484225,151.1505255,151.1499385,151.1448947,151.1445599,151.1449534,151.1442273,151.1422744,151.1452293,151.1448394,151.1531026,151.1561372,151.1574419,151.1683611,151.1674535,151.1713336,151.1752371,151.1596703,151.1573152,151.1560275,151.1552812,151.1549813,151.1552463,151.1530622,151.1506703,151.1480415,151.1447833,151.1410533,151.1371246,151.1369265,151.1388855,151.1399634,151.1369884,151.1356622,151.1344955,151.1326016,151.1301215,151.1273783,151.1221046,151.1228441,151.1259555,151.1222346,151.1229533,151.1170283,151.1151904,151.1136744,151.1113723,151.1099975,151.1120157,151.1128599,151.1124775,151.1170045,151.1172986,151.1183635,151.1196628,151.1198175,151.1222837,151.1234565,151.1298174,151.1275324],"lat":[-33.8742145,-33.8730425,-33.8731298,-33.8720298,-33.8704078,-33.8696443,-33.8703253,-33.8720896,-33.8734457,-33.8821527,-33.8871907,-33.8897171,-33.8926668,-33.896531,-33.8991723,-33.900742,-33.9012688,-33.9011576,-33.8997429,-33.9041265,-33.9058553,-33.9085156,-33.9088771,-33.9190114,-33.9214159,-33.9255464,-33.9264725,-33.9261806,-33.924095,-33.9228516,-33.9230996,-33.921265,-33.9224057,-33.9227773,-33.9212663,-33.9196317,-33.9184547,-33.9162627,-33.9145418,-33.9130572,-33.9133703,-33.9154373,-33.9162823,-33.9149463,-33.9140852,-33.9096852,-33.9075479,-33.90633,-33.9045321,-33.9026232,-33.9027593,-33.9042083,-33.9049613,-33.9032013,-33.9031421,-33.8958227,-33.8943251,-33.89332,-33.8891204,-33.887231,-33.8869364,-33.8848943,-33.8811292,-33.8799897,-33.8769224,-33.8742145]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"black","weight":5,"opacity":0.5,"fill":false,"fillColor":"black","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[-33.898885,-33.8897498,-33.8887418,-33.9087296,-33.9087515,-33.8744174,-33.9037834,-33.9058158,-33.9208894,-33.8801303,-33.8834714,-33.8978196,-33.9066551,-33.9090631,-33.9155978,-33.9143244,-33.9026822,-33.8818437,-33.9106768,-33.8801465,-33.8912129,-33.8958986,-33.902273,-33.9024472,-33.8889231,-33.8915949],[151.1192069,151.1293556,151.1242246,151.1223347,151.1323238,151.140684,151.1448518,151.1401801,151.1518519,151.1347499,151.1574427,151.146041,151.1620476,151.1541803,151.1501153,151.1453777,151.1397706,151.1276425,151.1488584,151.1395113,151.1362299,151.1358112,151.1550877,151.1296407,151.1217062,151.1373631],3,null,null,{"interactive":true,"className":"","stroke":true,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":"#03F","fillOpacity":0.2},null,null,null,null,["Ashbury Public","Ashfield Boys High","Ashfield Town Hall","Canterbury Public","CDC Studios Hurlstone Park","Dobroyd Point Public","Dulwich High","Dulwich Hill Public","Ferncourt Public","Haberfield Public","Leichhardt Town Hall","Lewisham Public","Marrickville Public","Marrickville Town Hall","Marrickville Uniting","Marrickville W Public","Salvo Hall Dulwich Hill","St Johns Ashfield","St Nicholas Marrickville","St Oswalds Anglican","Summer Hill Comm Cntr","Summer Hill Public","Wilkins Public","Yeo Park Infants","Ashfield EVC","Summer Hill EM Office"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addMarkers","args":[[-33.88761,-33.89055,-33.88339,-33.89342,-33.89396,-33.9111,-33.9105,-33.91188,-33.9143,-33.9146],[151.1255,151.13951,151.11562,151.14762,151.15517,151.1409,151.1319,151.11835,151.1547,151.1669],{"iconUrl":{"data":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/TfNSW_T.svg/1280px-TfNSW_T.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20240822100502","index":0},"iconWidth":10,"iconHeight":10},null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},null,null,null,null,["Ashfield","Summer Hill","Croydon","Lewisham","Petersham","Dulwich Hill","Hurlstone Park","Canterbury","Marrickville","Sydenham"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[-33.9264725,-33.86964429999999],"lng":[151.0889788,151.1752371]}},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sh-sa2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The Summer Hill District had 26 polling places in 2023
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The table belwo presents the total number of votes, the proportion of total votes cast, and the counts and percentages within polling places for the Greens and Labor candidates.</p>
+<p>The largest polling places by votes cast were Ashfield EVC (n=8,197) and Summer Hill EM Office (n=6,124), and together these two polling places accounted for 28% of the votes cast.</p>
+<p>This table also includes Postal and Absent votes, which together account for 16% of the votes cast.</p>
+<p>In absolute terms, the gaps between Izo and Jo are largest in the largest polling places:</p>
+<ul>
+<li>Ashfield EVC (Izo: 1,640; Jo: 4,239, difference = 2,599 votes)</li>
+<li>Summer Hill EM Office (Izo: 1,349; Jo: 3,412, difference = 2,063 votes)</li>
+<li>Ashbury Public (Izo: 303; Jo: 817, difference = 514 votes)</li>
+</ul>
+<p>We can explore the full results in more detail in the chart below. On average across polling places Jo got 50% (range 39%-58%) of the vote and Izo got 26% (range 14%-43%) of the vote.</p>
+<div class="cell" data-tbl-cap-location="bottom">
+<div id="tbl-polling-count" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-cap-location="bottom">
+<figure class="quarto-float quarto-float-tbl figure">
+<div aria-describedby="tbl-polling-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="nvoyyqmsdw" class=".gt_table" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nvoyyqmsdw table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#nvoyyqmsdw thead, #nvoyyqmsdw tbody, #nvoyyqmsdw tfoot, #nvoyyqmsdw tr, #nvoyyqmsdw td, #nvoyyqmsdw th {
+  border-style: none;
+}
+
+#nvoyyqmsdw p {
+  margin: 0;
+  padding: 0;
+}
+
+#nvoyyqmsdw .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#nvoyyqmsdw .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#nvoyyqmsdw .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#nvoyyqmsdw .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#nvoyyqmsdw .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#nvoyyqmsdw .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#nvoyyqmsdw .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#nvoyyqmsdw .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#nvoyyqmsdw .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#nvoyyqmsdw .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#nvoyyqmsdw .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#nvoyyqmsdw .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#nvoyyqmsdw .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#nvoyyqmsdw .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#nvoyyqmsdw .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nvoyyqmsdw .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#nvoyyqmsdw .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#nvoyyqmsdw .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#nvoyyqmsdw .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nvoyyqmsdw .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#nvoyyqmsdw .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nvoyyqmsdw .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#nvoyyqmsdw .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nvoyyqmsdw .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nvoyyqmsdw .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nvoyyqmsdw .gt_left {
+  text-align: left;
+}
+
+#nvoyyqmsdw .gt_center {
+  text-align: center;
+}
+
+#nvoyyqmsdw .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#nvoyyqmsdw .gt_font_normal {
+  font-weight: normal;
+}
+
+#nvoyyqmsdw .gt_font_bold {
+  font-weight: bold;
+}
+
+#nvoyyqmsdw .gt_font_italic {
+  font-style: italic;
+}
+
+#nvoyyqmsdw .gt_super {
+  font-size: 65%;
+}
+
+#nvoyyqmsdw .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#nvoyyqmsdw .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#nvoyyqmsdw .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#nvoyyqmsdw .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#nvoyyqmsdw .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#nvoyyqmsdw .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#nvoyyqmsdw .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#nvoyyqmsdw .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#nvoyyqmsdw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<div id="nvoyyqmsdw" class="reactable html-widget" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="nvoyyqmsdw">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"pp_name":["Ashfield EVC","Summer Hill EM Office","Postal","Absent","Ashbury Public","Yeo Park Infants","Marrickville W Public","Dobroyd Pt Public","Summer Hill Public","Marrickville Town Hall","CDC Studios Hurlstone Park","Dulwich Hill Public","Marrickville Uniting","Dulwich High","Ferncourt Public","Salvo Hall Dulwich Hill","St Oswalds Anglican","Haberfield Public","Canterbury Public","St Johns Ashfield","Marrickville Public","Summer Hill Comm Cntr","Ashfield Town Hall","Ashfield Boys High","Wilkins Public","Lewisham Public","St Nicholas Marrickville","Leichhardt Town Hall","TAV","Enrolment / Provision"],"count":[8197,6124,3722,4496,1729,1610,1727,1285,1755,1976,1419,1269,1123,1379,824,865,873,830,610,1084,1151,1227,1561,1053,573,743,412,121,14,1283],"pct":[16.0615264034486,11.9996081120799,7.29303419222102,8.80964044283335,3.3878710688743,3.15469775644166,3.38395218967375,2.5178798863525,3.43881649848143,3.87185265014206,2.78044479278926,2.48652885274811,2.20045067110806,2.70206720877829,1.61457823062604,1.69491525423729,1.71059077103948,1.62633486822769,1.19525815616734,2.12403252669736,2.25531497991574,2.40423238953659,3.05868521602822,2.06328989908886,1.12275889095719,1.45586362300382,0.80728911531302,0.237092191633193,0.0274321544038405,2.51396100715195],"izo":[1640,1349,617,1294,303,391,493,187,516,595,348,338,260,374,195,219,133,155,114,305,399,410,515,338,180,232,110,37,2,547],"izo_pct":[20.0073197511285,22.0280862181581,16.5771090811392,28.7811387900356,17.5245806824754,24.2857142857143,28.5466126230457,14.5525291828794,29.4017094017094,30.1113360323887,24.5243128964059,26.635145784082,23.1522707034728,27.1211022480058,23.6650485436893,25.3179190751445,15.2348224513173,18.6746987951807,18.6885245901639,28.1365313653137,34.6655082536924,33.4148329258354,32.9916720051249,32.0987654320988,31.413612565445,31.2247644683715,26.6990291262136,30.5785123966942,14.2857142857143,42.6344505066251],"jo":[4239,3412,2036,2044,817,841,921,611,921,998,738,707,596,702,467,470,380,396,338,502,586,593,679,480,316,357,209,54,6,506],"jo_pct":[51.7140417225814,55.7152188112345,54.7017732401934,45.4626334519573,47.2527472527473,52.2360248447205,53.329473074696,47.5486381322957,52.4786324786325,50.5060728744939,52.0084566596194,55.7131599684791,53.0721282279608,50.9064539521392,56.6747572815534,54.3352601156069,43.5280641466208,47.710843373494,55.4098360655738,46.309963099631,50.9122502172024,48.3292583537082,43.4977578475336,45.5840455840456,55.1483420593368,48.0484522207268,50.7281553398058,44.6280991735537,42.8571428571429,39.4388152766952],"diff":[2599,2063,1419,750,514,450,428,424,405,403,390,369,336,328,272,251,247,241,224,197,187,183,164,142,136,125,99,17,4,-41],"diff_pct":[31.706721971453,33.6871325930764,38.1246641590543,16.6814946619217,29.7281665702718,27.9503105590062,24.7828604516503,32.9961089494163,23.0769230769231,20.3947368421053,27.4841437632135,29.0780141843972,29.919857524488,23.7853517041334,33.0097087378641,29.0173410404624,28.2932416953036,29.0361445783133,36.7213114754098,18.1734317343173,16.24674196351,14.9144254278729,10.5060858424087,13.4852801519468,23.7347294938918,16.8236877523553,24.0291262135922,14.0495867768595,28.5714285714286,-3.19563522992986]},"columns":[{"id":"pp_name","name":"Polling place","type":"character","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","html":true,"align":"left"},{"id":"count","name":"Count","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["8,197","6,124","3,722","4,496","1,729","1,610","1,727","1,285","1,755","1,976","1,419","1,269","1,123","1,379","824","865","873","830","610","1,084","1,151","1,227","1,561","1,053","573","743","412","121","14","1,283"],"html":true,"align":"right"},{"id":"pct","name":"% of Tot","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["16.1","12.0","7.3","8.8","3.4","3.2","3.4","2.5","3.4","3.9","2.8","2.5","2.2","2.7","1.6","1.7","1.7","1.6","1.2","2.1","2.3","2.4","3.1","2.1","1.1","1.5","0.8","0.2","0.0","2.5"],"html":true,"align":"right"},{"id":"izo","name":"Count","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["1,640","1,349","617","1,294","303","391","493","187","516","595","348","338","260","374","195","219","133","155","114","305","399","410","515","338","180","232","110","37","2","547"],"html":true,"align":"right"},{"id":"izo_pct","name":"% of PP","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["20.0","22.0","16.6","28.8","17.5","24.3","28.5","14.6","29.4","30.1","24.5","26.6","23.2","27.1","23.7","25.3","15.2","18.7","18.7","28.1","34.7","33.4","33.0","32.1","31.4","31.2","26.7","30.6","14.3","42.6"],"html":true,"align":"right"},{"id":"jo","name":"Count","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["4,239","3,412","2,036","2,044","817","841","921","611","921","998","738","707","596","702","467","470","380","396","338","502","586","593","679","480","316","357","209","54","6","506"],"html":true,"align":"right"},{"id":"jo_pct","name":"% of PP","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["51.7","55.7","54.7","45.5","47.3","52.2","53.3","47.5","52.5","50.5","52.0","55.7","53.1","50.9","56.7","54.3","43.5","47.7","55.4","46.3","50.9","48.3","43.5","45.6","55.1","48.0","50.7","44.6","42.9","39.4"],"html":true,"align":"right"},{"id":"diff","name":"Difference","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["2,599","2,063","1,419","750","514","450","428","424","405","403","390","369","336","328","272","251","247","241","224","197","187","183","164","142","136","125","99","17","4","−41"],"html":true,"align":"right"},{"id":"diff_pct","name":"%","type":"numeric","na":"NA","minWidth":125,"style":"function(rowInfo, colInfo) {\nconst rowIndex = rowInfo.index + 1\n}","cell":["31.7","33.7","38.1","16.7","29.7","28.0","24.8","33.0","23.1","20.4","27.5","29.1","29.9","23.8","33.0","29.0","28.3","29.0","36.7","18.2","16.2","14.9","10.5","13.5","23.7","16.8","24.0","14.0","28.6","−3.2"],"html":true,"align":"right"}],"columnGroups":[{"name":"Total votes","header":"Total votes","html":true,"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3","borderLeftStyle":"solid","borderLeftWidth":"4px","borderLeftColor":"transparent","borderRightStyle":"solid","borderRightWidth":"4px","borderRightColor":"transparent"},"columns":["count","pct"]},{"name":"Izobella Antoniou","header":"Izobella Antoniou","html":true,"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3","borderLeftStyle":"solid","borderLeftWidth":"4px","borderLeftColor":"transparent","borderRightStyle":"solid","borderRightWidth":"4px","borderRightColor":"transparent"},"columns":["izo","izo_pct"]},{"name":"Jo Haylen","header":"Jo Haylen","html":true,"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3","borderLeftStyle":"solid","borderLeftWidth":"4px","borderLeftColor":"transparent","borderRightStyle":"solid","borderRightWidth":"4px","borderRightColor":"transparent"},"columns":["jo","jo_pct"]},{"name":"Difference","header":"Difference","html":true,"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3","borderLeftStyle":"solid","borderLeftWidth":"4px","borderLeftColor":"transparent","borderRightStyle":"solid","borderRightWidth":"4px","borderRightColor":"transparent"},"columns":["diff","diff_pct"]}],"pagination":false,"defaultPageSize":10,"showPageSizeOptions":false,"pageSizeOptions":[10,25,50,100],"paginationType":"numbers","showPagination":false,"showPageInfo":true,"minRows":1,"striped":true,"height":"auto","theme":{"color":"#333333","backgroundColor":"#FFFFFF","stripedColor":"rgba(128,128,128,0.05)","style":{"font-family":"system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif","fontSize":"16px"},"tableStyle":{"borderTopStyle":"solid","borderTopWidth":"2px","borderTopColor":"#D3D3D3"},"headerStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"groupHeaderStyle":{"fontWeight":"normal","backgroundColor":"transparent","borderBottomStyle":"solid","borderBottomWidth":"2px","borderBottomColor":"#D3D3D3"},"cellStyle":{"fontWeight":"normal"}},"elementId":"nvoyyqmsdw","dataKey":"715aad52be59dea7e73538f767b61ad1"},"children":[]},"class":"reactR_markup"},"evals":["tag.attribs.columns.0.style","tag.attribs.columns.1.style","tag.attribs.columns.2.style","tag.attribs.columns.3.style","tag.attribs.columns.4.style","tag.attribs.columns.5.style","tag.attribs.columns.6.style","tag.attribs.columns.7.style","tag.attribs.columns.8.style"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-polling-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Voting patterns by polling place, Summer Hil State Election 2023
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-polling-places-sh" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-polling-places-sh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="booths2023_files/figure-html/fig-polling-places-sh-1.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-polling-places-sh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Vote counts and percentages by polling place
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/summerhill-databook\.github\.io\/2026\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./demographics.html" class="pagination-link" aria-label="Demographics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Demographics</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./preferences2023.html" class="pagination-link" aria-label="2023 preference flows">
+        <span class="nav-page-text">2023 preference flows</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

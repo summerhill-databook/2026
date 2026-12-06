@@ -23,7 +23,7 @@ library(gt)
 source(here::here("data/clean-data/constants.R")) # Constants
 load(here::here("data/clean-data/maps/sed_2022_geometries.Rda")) # SED Summer Hill boundary
 load(here::here("data/clean-data/maps/sa1_maps_sh_geometries.Rda")) # SA1 Summer Hill boundaries
-load(here::here("data/clean-data/maps/sa2_maps_sh_geometries.Rda")) # SA1 Summer Hill boundaries
+load(here::here("data/clean-data/maps/sa2_maps_sh_geometries.Rda")) # SA2 Summer Hill boundaries
 load(here::here("data/clean-data/tablebuilder/tb_age5.Rda")) # Age by SA1
 ```
 
